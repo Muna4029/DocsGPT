@@ -363,6 +363,7 @@ class BaseAnswerResource:
             source_log_docs,
             tool_calls,
             thought,
+            None,
         )
 
         if is_structured:

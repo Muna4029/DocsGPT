@@ -16,7 +16,6 @@ class AnthropicLLM(BaseLLM):
 
     def _raw_gen(
         self,
-        baseself,
         model,
         messages,
         stream=False,
@@ -39,7 +38,6 @@ class AnthropicLLM(BaseLLM):
 
     def _raw_gen_stream(
         self,
-        baseself,
         model,
         messages,
         stream=True,
