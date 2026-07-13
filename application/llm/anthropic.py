@@ -1,5 +1,3 @@
-from anthropic import AI_PROMPT, HUMAN_PROMPT, Anthropic
-
 from application.core.settings import settings
 from application.llm.base import BaseLLM
 
@@ -7,6 +5,8 @@ from application.llm.base import BaseLLM
 class AnthropicLLM(BaseLLM):
     def __init__(self, api_key=None, user_api_key=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        from anthropic import AI_PROMPT, HUMAN_PROMPT, Anthropic
+
         # Prefer an explicitly provided user_api_key, then api_key, then settings
         self.api_key = api_key or user_api_key or settings.ANTHROPIC_API_KEY or settings.API_KEY
         self.user_api_key = user_api_key
